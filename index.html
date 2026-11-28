@@ -58,6 +58,13 @@ validation falls without false alarms. The complete recognizer runs at 9 to 10 f
   <div class="figure"><a href="static/images/fig2_architectures.png"><img src="static/images/fig2_architectures.png" alt="Architectures and input/output dimensions of the learning models: (a) ST-GCN, (b) BiLSTM, (c) TCN step counter, (d) MGRU/LSTM HOI recognizer."></a><div class="caption">Architectures and input/output dimensions of the learning models: (a) ST-GCN, (b) BiLSTM, (c) TCN step counter, (d) MGRU/LSTM HOI recognizer. Every component is compared with a rule-based method and a second learning model under the same data split.</div></div>
 </div></div>
 
+<div id="switching" class="band"><div class="inner">
+  <div class="title"><h2>Model Switching in Action</h2></div>
+  <p class="lead">Lying, getting up, walking and picking up a bottle. Every panel is drawn from recorded BODY_38 skeletons of the validation subject and from the recognizer's own frame-by-frame outputs; nothing is simulated.</p>
+  <div class="wide"><video playsinline muted loop controls preload="metadata" poster="static/images/animation.jpg"><source src="static/videos/animation.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+  <p class="caption" style="margin-top:12px">Three excerpts joined at the black marks on the timeline: lying and getting up (16 Nov session, recognizer replayed on the recorded skeletons), then walking and picking up the bottle from the wooden table (26 Nov whole-system session, recorded SVO played through the live recognizer). Panels: ZED 2 video, 3D skeleton in the floor frame, top view with the pelvis path, the left (blue) and right (red) feet and each counted step, and the active model. The active-model label is shown as the majority over the last 1 s so that it does not flicker; step counts and distances are the raw outputs. Short false HOI activations near objects are visible, as discussed under Limitations.</p>
+</div></div>
+
 <div id="results" class="band grey"><div class="inner">
   <div class="title"><h2>Results</h2></div>
   <p class="lead">Three adult subjects; subjects A and B for training, subject C only for validation. Learning models were trained with three random seeds. ZED 2 at 2.24 m, tilted down 38.6°, HD720, BODY_38.</p>
@@ -81,7 +88,7 @@ validation falls without false alarms. The complete recognizer runs at 9 to 10 f
       <tr><td>Alternating-foot rule</td><td class="n">1.80</td><td class="n">1.95</td><td class="n">0–1</td></tr>
       <tr><td>BiLSTM, gated</td><td class="n">0.90–1.60</td><td class="n">1.20</td><td class="n">6–7</td></tr>
       <tr class="sel"><td>TCN, gated</td><td class="n">0.70–0.85</td><td class="n">1.15</td><td class="n">1–2</td></tr></table>
-      <p class="note">Walking distance against a tape measure: 5.1% and 17.6% error in the two tests. Retraining the TCN on both tests lowered the MAE to 0.60–0.80 and 1.00–1.10 steps per segment; this model runs in the recognizer.</p></div>
+      <p class="note">Walking distance against a tape measure: 5.1% and 17.6% error in the two tests. Retraining the TCN on both tests lowered the MAE to 0.60–0.80 and 1.00–1.10 steps per segment; this model runs in the recognizer. See the two step-counting figures below.</p></div>
     <div class="card"><div class="tag">Hand–object interaction &middot; 3 known objects</div><h3>MGRU beats LSTM</h3>
       <table><tr><th>Model</th><th class="n">Interaction vs none</th><th class="n">4-phase acc.</th><th class="n">Macro F1</th></tr>
       <tr class="sel"><td>MGRU</td><td class="n">80.0%</td><td class="n">65.9%</td><td class="n">0.44</td></tr>
@@ -89,6 +96,9 @@ validation falls without false alarms. The complete recognizer runs at 9 to 10 f
       <img src="static/images/res_hoi.png" alt="Per-phase F1 of MGRU and LSTM on the validation subject.">
       <p class="note">Reaching and release are often confused with grasping. Hand keypoints are visible in 86–98% of frames within about 3 m of the camera and in 0–22% beyond 3 m.</p></div>
   </div>
+  <div class="title" style="margin-top:36px"><h2 style="font-size:24px">How well does the TCN count steps?</h2></div>
+  <div class="figure"><a href="static/images/tcn_segments.png"><img src="static/images/tcn_segments.png" alt="Steps per segment for the validation subject in the first walking test: manual count as grey bars, the alternating-foot rule as orange triangles and the TCN as green dots with the range over three seeds. The TCN stays close to the manual count in most walking segments, while the rule often overcounts."></a><div class="caption">Steps per segment for the validation subject in the first walking test (two sessions, ±9 fps), counted by an observer (grey), by the alternating-foot rule (orange) and by the TCN (green; mean of three seeds, line = range). The MAE is computed over the 20 walking segments with whole-step counts, as in the paper. The TCN values are shown before the walking gate; in the recognizer the gate reduces false steps while standing or shuffling to 1–2 in six segments.</div></div>
+  <div class="figure"><a href="static/images/tcn_timeline.png"><img src="static/images/tcn_timeline.png" alt="Cumulative steps over a whole validation walking session: the TCN used in the recognizer counts 52 steps against 56 counted by the observer, rising during each walk and staying flat while standing and shuffling."></a><div class="caption">One whole validation session from the second test (±13 fps): cumulative steps counted by the TCN that runs in the recognizer (green) against the observer's count (dashed, added at the end of each segment). The TCN stays flat while the subject stands or shuffles and rises during each walk, reaching 52 steps against 56.</div></div>
   <div class="card" style="text-align:left;max-width:860px;margin:10px auto 0"><div class="tag">Real time on Jetson Orin Nano</div><h3>The whole recognizer runs at 9.4–9.9 fps</h3>
     <p class="note" style="margin-top:4px">All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). In a daily sequence of ten prompted activities, recorded twice per subject, no false fall alarm occurred, including when sitting on the floor.</p>
     <img src="static/images/res_realtime.png" alt="Daily sequence processed by the real-time recognizer: percentage of frames for standing (rules and ST-GCN), HOI while picking the bottle and the box, and HOI false activation, for training and validation subjects."></div>
