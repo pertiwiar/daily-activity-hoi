@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction</title>
-<meta name="description" content="One ceiling-mounted ZED 2 stereo camera and a Jetson Orin Nano recognize postures, walking with step counts, and hand–object interaction in a home, by switching between ST-GCN, TCN and MGRU according to the current activity.">
+<meta name="description" content="One wall-mounted ZED 2 stereo camera and a Jetson Orin Nano recognize postures, walking with step counts, and hand–object interaction in a home, by switching between ST-GCN, TCN and MGRU according to the current activity.">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="static/style.css">
@@ -15,7 +15,7 @@
   <video playsinline autoplay muted loop poster="static/images/teaser.jpg"><source src="static/videos/teaser.mp4" type="video/mp4"></video>
   <div class="inner">
     <h2 class="short"><span>ST-GCN &middot; TCN &middot; MGRU</span></h2>
-    <h2 class="long">Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Ceiling-Mounted Stereo Camera for Assistive Smart Homes</h2>
+    <h2 class="long">Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes</h2>
     <p class="byline"><span>Pertiwi Susliani Arnoldus</span>, &nbsp;<span>Mohamad Yani</span>, &nbsp;<span>Eka Sari Oktarina</span></p>
     <div class="button-row">
       <span class="button off" title="Not yet available"><i class="fa-solid fa-file-pdf"></i> Paper (soon)</span>
@@ -26,7 +26,7 @@
 </section>
 
 <div class="band"><div class="inner">
-  <div class="short-abstract">One stereo camera near the ceiling watches a home. Depending on what the person is doing, a different model takes over: ST-GCN for postures, a TCN when walking starts, and an MGRU when the person picks up a bottle to drink.</div>
+  <div class="short-abstract">One stereo camera mounted high on a wall watches a home. Depending on what the person is doing, a different model takes over: ST-GCN for postures, a TCN when walking starts, and an MGRU when the person picks up a bottle to drink.</div>
   <div class="wide"><video playsinline muted loop controls preload="metadata" poster="static/images/animation.jpg"><source src="static/videos/animation.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
   <p class="caption" style="margin-top:12px">Model switching while lying, getting up, walking and picking up a bottle. Every panel is drawn from recorded BODY_38 skeletons of the validation subject and from the recognizer's own frame-by-frame outputs; nothing is simulated. Three excerpts joined at the black marks on the timeline: lying and getting up (16 Nov session, recognizer replayed on the recorded skeletons), then walking and picking up the bottle from the wooden table (26 Nov whole-system session, recorded SVO played through the live recognizer). Panels: ZED 2 video, 3D skeleton in the floor frame, top view with the pelvis path, the left (blue) and right (red) feet and each counted step, and the active model. The active-model label is shown as the majority over the last 1 s so that it does not flicker; step counts and distances are the raw outputs. Short false HOI activations near objects are visible, as discussed under Limitations.</p>
 </div></div>
@@ -34,7 +34,7 @@
 <div id="abstract" class="band grey"><div class="inner"><p class="wide">Recognizing posture, walking and hand-object
 interaction (HOI) is central to understanding daily activities in a smart home and can support the independence of people
 who live alone, such as older adults and people with visual impairment. We present a hybrid, hierarchical recognizer of
-daily activities and HOI that uses the 3D BODY_38 skeleton of one ZED 2 stereo camera mounted near the ceiling and runs on
+daily activities and HOI that uses the 3D BODY_38 skeleton of one ZED 2 stereo camera mounted on a wall 2.24 m above the floor and runs on
 an NVIDIA Jetson Orin Nano. Postures are classified by ST-GCN, walking is handled by a temporal convolutional network (TCN)
 that counts steps, and interaction with known objects is recognized by a multilayer gated recurrent unit (MGRU);
 triggers computed from the skeleton switch between models, for example from ST-GCN to the
@@ -124,10 +124,10 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
 
 <div id="publication" class="band grey"><div class="inner"><div class="title"><h2>Publications</h2></div>
   <p>If you find our work useful, please consider citing our paper:</p>
-  <div class="cite wide"><p>Pertiwi Susliani Arnoldus, Mohamad Yani, and Eka Sari Oktarina<br>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Ceiling-Mounted Stereo Camera for Assistive Smart Homes<br><em>Manuscript</em>, 2026.<br>
+  <div class="cite wide"><p>Pertiwi Susliani Arnoldus, Mohamad Yani, and Eka Sari Oktarina<br>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes<br><em>Manuscript</em>, 2026.<br>
     (<a href="#publication" onclick="var b=document.getElementById('bib');b.hidden=!b.hidden;return false">BibTeX</a>)</p>
     <pre id="bib" hidden>@unpublished{dailyactivity2026,
-  title  = {Hierarchical Skeleton-Based Recognition of Daily Activities and Hand--Object Interaction from a Ceiling-Mounted Stereo Camera for Assistive Smart Homes},
+  title  = {Hierarchical Skeleton-Based Recognition of Daily Activities and Hand--Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes},
   author = {Arnoldus, Pertiwi Susliani and Yani, Mohamad and Oktarina, Eka Sari},
   year   = {2026},
   note   = {Manuscript}

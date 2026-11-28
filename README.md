@@ -2,7 +2,7 @@
 
 **Project page:** https://pertiwiar.github.io/daily-activity-hoi/
 
-A single ZED 2 stereo camera mounted near the ceiling and an NVIDIA Jetson Orin Nano recognize postures, walking with step
+A single ZED 2 stereo camera mounted on a wall 2.24 m above the floor and an NVIDIA Jetson Orin Nano recognize postures, walking with step
 counts, and hand–object interaction in a home. Triggers computed from the 3D BODY_38 skeleton switch between specialized
 models according to the current activity:
 
@@ -33,7 +33,7 @@ Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina — Telkom University
 ## Citation
 ```bibtex
 @unpublished{dailyactivity2026,
-  title  = {Hierarchical Skeleton-Based Recognition of Daily Activities and Hand--Object Interaction from a Ceiling-Mounted Stereo Camera for Assistive Smart Homes},
+  title  = {Hierarchical Skeleton-Based Recognition of Daily Activities and Hand--Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes},
   author = {Arnoldus, Pertiwi Susliani and Yani, Mohamad and Oktarina, Eka Sari},
   year   = {2026},
   note   = {Manuscript}
