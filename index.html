@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction</title>
-<meta name="description" content="One ceiling-mounted ZED 2 stereo camera and a Jetson Orin Nano recognize postures, walking with step counts, hand–object interaction and falls in a home, by switching between ST-GCN, TCN, MGRU and a fall rule according to the current activity.">
+<meta name="description" content="One ceiling-mounted ZED 2 stereo camera and a Jetson Orin Nano recognize postures, walking with step counts, and hand–object interaction in a home, by switching between ST-GCN, TCN and MGRU according to the current activity.">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="static/style.css">
@@ -14,7 +14,7 @@
   <div class="logos"><img src="static/images/logo-telu.png" alt=""><span>Telkom University Surabaya</span></div>
   <video playsinline autoplay muted loop poster="static/images/teaser.jpg"><source src="static/videos/teaser.mp4" type="video/mp4"></video>
   <div class="inner">
-    <h2 class="short"><span>ST-GCN &middot; TCN &middot; MGRU &middot; Fall Rule</span></h2>
+    <h2 class="short"><span>ST-GCN &middot; TCN &middot; MGRU</span></h2>
     <h2 class="long">Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Ceiling-Mounted Stereo Camera for Assistive Smart Homes</h2>
     <p class="byline"><span>Pertiwi Susliani Arnoldus</span>, &nbsp;<span>Mohamad Yani</span>, &nbsp;<span>Eka Sari Oktarina</span></p>
     <div class="button-row">
@@ -26,7 +26,7 @@
 </section>
 
 <div class="band"><div class="inner">
-  <div class="short-abstract">One stereo camera near the ceiling watches a home. Depending on what the person is doing, a different model takes over: ST-GCN for postures, a TCN when walking starts, an MGRU when the person picks up a bottle to drink, and a rule that watches for falls at all times.</div>
+  <div class="short-abstract">One stereo camera near the ceiling watches a home. Depending on what the person is doing, a different model takes over: ST-GCN for postures, a TCN when walking starts, and an MGRU when the person picks up a bottle to drink.</div>
   <div class="wide"><video playsinline muted loop controls preload="metadata" poster="static/images/poster.jpg"><source src="static/videos/presentation.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
   <p class="caption" style="margin-top:12px">Whole-system test on the Jetson Orin Nano (2× speed): standing, walking and turning, picking up a bottle, walking to other areas, picking up a lunch box, sitting on the floor and standing. The overlay shows the BODY_38 skeleton, the left and right feet and the prompted scenario.</p>
 </div></div>
@@ -36,25 +36,23 @@ interaction (HOI) is central to understanding daily activities in a smart home a
 who live alone, such as older adults and people with visual impairment. We present a hybrid, hierarchical recognizer of
 daily activities and HOI that uses the 3D BODY_38 skeleton of one ZED 2 stereo camera mounted near the ceiling and runs on
 an NVIDIA Jetson Orin Nano. Postures are classified by ST-GCN, walking is handled by a temporal convolutional network (TCN)
-that counts steps, interaction with known objects is recognized by a multilayer gated recurrent unit (MGRU), and falls are
-detected by a geometric rule; triggers computed from the skeleton switch between models, for example from ST-GCN to the
+that counts steps, and interaction with known objects is recognized by a multilayer gated recurrent unit (MGRU);
+triggers computed from the skeleton switch between models, for example from ST-GCN to the
 TCN when the person starts walking and to the MGRU when the person picks up a bottle to drink. Each component is compared
 with a rule-based classifier and a second learning model on data from three subjects, one of whom is held out for
 validation. ST-GCN reaches 87.6% accuracy on eight activities, compared with 83.4% for BiLSTM and 68.7% for the rules. The
 TCN counts steps with a mean absolute error of 0.70 to 1.15 steps per segment, against 1.80 to 1.95 for the rules. MGRU
-separates interaction from non-interaction with 80.0% accuracy, against 75.9% for LSTM. The rule detector finds 12 of 16
-validation falls without false alarms. The complete recognizer runs at 9 to 10 frames per second.</p></div></div>
+separates interaction from non-interaction with 80.0% accuracy, against 75.9% for LSTM. The complete recognizer runs at 9 to 10 frames per second.</p></div></div>
 
 <div id="approach" class="band"><div class="inner">
   <div class="title"><h2>Technical Approach</h2></div>
   <p class="lead">All models read the same 3D skeleton, expressed in a floor frame estimated at start-up. Triggers computed from the skeleton decide every frame which model describes the current activity, from the highest priority down.</p>
   <div class="models">
-    <div class="card"><div class="tag">T3 &middot; highest priority</div><h3>Fall rule</h3><p>The head drops by at least 0.5 m within 1.5 s at ≥ 0.85 m/s and stays below 0.6 m. Chosen over BiLSTM and ST-GCN because it raised no false alarms.</p></div>
-    <div class="card"><div class="tag">T2 &middot; near a known object</div><h3>MGRU (HOI)</h3><p>Reaching, grasp/transport and release from hand-to-object distances in 10-frame clips, following Besari et al. (2023).</p></div>
+    <div class="card"><div class="tag">T2 &middot; highest priority, near a known object</div><h3>MGRU (HOI)</h3><p>Reaching, grasp/transport and release from hand-to-object distances in 10-frame clips, following Besari et al. (2023).</p></div>
     <div class="card"><div class="tag">T1 &middot; walking period</div><h3>TCN (steps)</h3><p>Counts steps from the motion of both feet, gated by a walking detector, and reports step length and distance.</p></div>
     <div class="card"><div class="tag">Otherwise</div><h3>ST-GCN (posture)</h3><p>Standing, sitting on a chair or the floor, squatting, bending, lying, interacting and walking.</p></div>
   </div>
-  <div class="figure"><a href="static/images/fig1_hierarchy.png"><img src="static/images/fig1_hierarchy.png" alt="Hierarchical recognizer: (a) trigger hierarchy evaluated every frame, from the fall trigger T3 through the HOI trigger T2 and the walking trigger T1 down to the ST-GCN posture; (b) model switching along a daily sequence, with ST-GCN active while lying and standing up, the TCN during walking, the MGRU while picking up a bottle to drink, and ST-GCN again while standing still."></a><div class="caption">Hierarchical recognizer: (a) trigger hierarchy evaluated every frame, (b) model switching along a daily sequence: ST-GCN while the person lies in bed and stands up, the TCN during walking, the MGRU while the person picks up a bottle to drink, and ST-GCN again when the person stands still.</div></div>
+  <div class="figure"><a href="static/images/fig1_hierarchy.png"><img src="static/images/fig1_hierarchy.png" alt="Hierarchical recognizer: (a) trigger hierarchy evaluated every frame, from the HOI trigger T2 through the walking trigger T1 down to the ST-GCN posture; (b) model switching along a daily sequence, with ST-GCN active while lying and standing up, the TCN during walking, the MGRU while picking up a bottle to drink, and ST-GCN again while standing still."></a><div class="caption">Hierarchical recognizer: (a) trigger hierarchy evaluated every frame, (b) model switching along a daily sequence: ST-GCN while the person lies in bed and stands up, the TCN during walking, the MGRU while the person picks up a bottle to drink, and ST-GCN again when the person stands still.</div></div>
   <div class="figure"><a href="static/images/fig2_architectures.png"><img src="static/images/fig2_architectures.png" alt="Architectures and input/output dimensions of the learning models: (a) ST-GCN, (b) BiLSTM, (c) TCN step counter, (d) MGRU/LSTM HOI recognizer."></a><div class="caption">Architectures and input/output dimensions of the learning models: (a) ST-GCN, (b) BiLSTM, (c) TCN step counter, (d) MGRU/LSTM HOI recognizer. Every component is compared with a rule-based method and a second learning model under the same data split.</div></div>
 </div></div>
 
@@ -76,13 +74,6 @@ validation falls without false alarms. The complete recognizer runs at 9 to 10 f
       <tr class="sel"><td>ST-GCN</td><td class="n">87.6%</td><td class="n">0.88</td></tr></table>
       <img src="static/images/res_pose.png" alt="Per-class F1 of the rule-based classifier, BiLSTM and ST-GCN on the validation subject.">
       <p class="note">Per-class F1 on the validation subject. Squatting and sitting on the floor remain the most confused pair.</p></div>
-    <div class="card"><div class="tag">Falls &middot; 16 falls, 78 non-fall segments</div><h3>The rule has no false alarms</h3>
-      <table><tr><th>Method</th><th class="n">Detected</th><th class="n">False alarms</th></tr>
-      <tr class="sel"><td>Rule detector</td><td class="n">12 (75%)</td><td class="n">0</td></tr>
-      <tr><td>BiLSTM (3 seeds)</td><td class="n">10 / 12 / 14</td><td class="n">0 / 0 / 1</td></tr>
-      <tr><td>ST-GCN (3 seeds)</td><td class="n">12 / 11 / 12</td><td class="n">16 / 14 / 15</td></tr></table>
-      <img src="static/images/res_fall.png" alt="Fall detection by the rule detector, BiLSTM and ST-GCN.">
-      <p class="note">ST-GCN raises many false alarms when the subject sits or lies down quickly.</p></div>
     <div class="card"><div class="tag">Walking &middot; MAE in steps per segment</div><h3>The gated TCN counts steps best</h3>
       <table><tr><th>Method</th><th class="n">Test 1 (±9 fps)</th><th class="n">Test 2 (±13 fps)</th><th class="n">False steps (still)</th></tr>
       <tr><td>Alternating-foot rule</td><td class="n">1.80</td><td class="n">1.95</td><td class="n">0–1</td></tr>
@@ -100,7 +91,7 @@ validation falls without false alarms. The complete recognizer runs at 9 to 10 f
   <div class="figure"><a href="static/images/tcn_segments.png"><img src="static/images/tcn_segments.png" alt="Steps per segment for the validation subject in the first walking test: manual count as grey bars, the alternating-foot rule as orange triangles and the TCN as green dots with the range over three seeds. The TCN stays close to the manual count in most walking segments, while the rule often overcounts."></a><div class="caption">Steps per segment for the validation subject in the first walking test (two sessions, ±9 fps), counted by an observer (grey), by the alternating-foot rule (orange) and by the TCN (green; mean of three seeds, line = range). The MAE is computed over the 20 walking segments with whole-step counts, as in the paper. The TCN values are shown before the walking gate; in the recognizer the gate reduces false steps while standing or shuffling to 1–2 in six segments.</div></div>
   <div class="figure"><a href="static/images/tcn_timeline.png"><img src="static/images/tcn_timeline.png" alt="Cumulative steps over a whole validation walking session: the TCN used in the recognizer counts 52 steps against 56 counted by the observer, rising during each walk and staying flat while standing and shuffling."></a><div class="caption">One whole validation session from the second test (±13 fps): cumulative steps counted by the TCN that runs in the recognizer (green) against the observer's count (dashed, added at the end of each segment). The TCN stays flat while the subject stands or shuffles and rises during each walk, reaching 52 steps against 56.</div></div>
   <div class="card" style="text-align:left;max-width:860px;margin:10px auto 0"><div class="tag">Real time on Jetson Orin Nano</div><h3>The whole recognizer runs at 9.4–9.9 fps</h3>
-    <p class="note" style="margin-top:4px">All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). In a daily sequence of ten prompted activities, recorded twice per subject, no false fall alarm occurred, including when sitting on the floor.</p>
+    <p class="note" style="margin-top:4px">All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). It was tested on a daily sequence of ten prompted activities, recorded twice per subject.</p>
     <img src="static/images/res_realtime.png" alt="Daily sequence processed by the real-time recognizer: percentage of frames for standing (rules and ST-GCN), HOI while picking the bottle and the box, and HOI false activation, for training and validation subjects."></div>
 </div></div>
 
@@ -120,7 +111,6 @@ validation falls without false alarms. The complete recognizer runs at 9 to 10 f
     <li><code>aktivitas_gnn.py</code>, <code>model_bilstm.py</code>, <code>pose_2m4.py</code>: posture models (ST-GCN, BiLSTM, rules)</li>
     <li><code>langkah_tcn.py</code>, <code>step_detection.py</code>: step counting (TCN, alternating-foot rule)</li>
     <li><code>hoi_model.py</code>, <code>hoi_dataset.py</code>: hand–object interaction (MGRU, LSTM)</li>
-    <li><code>jatuh_gnn.py</code>, <code>label_jatuh.py</code>: fall detection and labeling</li>
     <li><code>floor_frame.py</code>, <code>ekstrak_skeleton_svo.py</code>: floor frame and skeleton extraction</li>
   </ul>
   <p>The code is being completed; the repository link will appear here.</p>
