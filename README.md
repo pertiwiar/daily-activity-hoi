@@ -14,6 +14,19 @@ models according to the current activity:
 
 Each component is compared with a rule-based method and a second learning model, with one subject held out for validation.
 
+## ROS 2 integration
+The recognizer is Subsystem 2 of a team system and publishes on ROS 2 Humble:
+
+| Topic | Content |
+|---|---|
+| `/human_state` | posture, position (pelvis point), heading, step count and step length (TCN) |
+| `/hoi` | hand–object interaction (MGRU): interaction phase, object, hand distance (cm) |
+| `/kamera/rgb/compressed` | camera image (JPEG) for ambiguous questions |
+| `/kamera/anotasi/compressed` | camera image with the body skeleton, for display |
+
+`/human_state` and `/hoi` are JSON strings (`std_msgs/String`, about 10 Hz); the camera topics are `sensor_msgs/CompressedImage`.
+`/hoi` and both camera topics are enabled in the team integration copy.
+
 ## Authors
 Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina — Telkom University Surabaya
 

@@ -98,7 +98,19 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
   </ul>
 </div></div>
 
-<div id="code" class="band grey"><div class="inner"><div class="title"><h2>Code</h2></div>
+<div id="ros" class="band grey"><div class="inner"><div class="title"><h2>ROS 2 Integration</h2></div>
+  <p class="lead">The recognizer is Subsystem 2 of a team system that guides a user to objects indoors. It publishes its results on ROS 2 Humble topics, which the other subsystems subscribe to.</p>
+  <div class="card" style="text-align:left;max-width:860px;margin:0 auto">
+    <table><tr><th>Topic</th><th>Content</th></tr>
+    <tr><td><code>/human_state</code></td><td>posture, position (pelvis point), heading, step count and step length (TCN)</td></tr>
+    <tr><td><code>/hoi</code></td><td>hand–object interaction (MGRU): interaction phase, object, hand distance (cm)</td></tr>
+    <tr><td><code>/kamera/rgb/compressed</code></td><td>camera image (JPEG) for ambiguous questions</td></tr>
+    <tr><td><code>/kamera/anotasi/compressed</code></td><td>camera image with the body skeleton, for display</td></tr></table>
+    <p class="note"><code>/human_state</code> and <code>/hoi</code> are JSON strings (<code>std_msgs/String</code>, about 10 Hz); the camera topics are <code>sensor_msgs/CompressedImage</code>. <code>/hoi</code> and both camera topics are enabled in the team integration copy.</p>
+  </div>
+</div></div>
+
+<div id="code" class="band"><div class="inner"><div class="title"><h2>Code</h2></div>
   <p>The code release will contain the Python programs that run on the Jetson Orin Nano with ZED SDK 5.4.1, and the training and evaluation scripts for each component.</p>
   <ul class="code-list">
     <li><code>ss2_human_ros.py</code>, <code>model_live.py</code>: live recognizer with the trigger hierarchy</li>
@@ -110,7 +122,7 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
   <p>The code is being completed; the repository link will appear here.</p>
 </div></div>
 
-<div id="publication" class="band"><div class="inner"><div class="title"><h2>Publications</h2></div>
+<div id="publication" class="band grey"><div class="inner"><div class="title"><h2>Publications</h2></div>
   <p>If you find our work useful, please consider citing our paper:</p>
   <div class="cite wide"><p>Pertiwi Susliani Arnoldus, Mohamad Yani, and Eka Sari Oktarina<br>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Ceiling-Mounted Stereo Camera for Assistive Smart Homes<br><em>Manuscript</em>, 2026.<br>
     (<a href="#publication" onclick="var b=document.getElementById('bib');b.hidden=!b.hidden;return false">BibTeX</a>)</p>
@@ -122,7 +134,7 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
 }</pre></div>
 </div></div>
 
-<div id="authors" class="band grey"><div class="inner"><div class="title"><h2>Authors</h2></div><div class="author"><h3>Pertiwi Susliani Arnoldus</h3><p>Telkom University</p></div><div class="author"><h3>Mohamad Yani</h3><p>Telkom University</p></div><div class="author"><h3>Eka Sari Oktarina</h3><p>Telkom University</p></div></div></div>
+<div id="authors" class="band"><div class="inner"><div class="title"><h2>Authors</h2></div><div class="author"><h3>Pertiwi Susliani Arnoldus</h3><p>Telkom University</p></div><div class="author"><h3>Mohamad Yani</h3><p>Telkom University</p></div><div class="author"><h3>Eka Sari Oktarina</h3><p>Telkom University</p></div></div></div>
 <footer><p>Contact: <a href="mailto:pertiwiarnoldus@student.telkomuniversity.ac.id">pertiwiarnoldus@student.telkomuniversity.ac.id</a><br>&copy; The authors, 2026. All rights reserved.</p></footer>
 </body>
 </html>
