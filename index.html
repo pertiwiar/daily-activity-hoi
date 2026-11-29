@@ -40,9 +40,9 @@ that counts steps, and interaction with known objects is recognized by a multila
 triggers computed from the skeleton switch between models, for example from ST-GCN to the
 TCN when the person starts walking and to the MGRU when the person picks up a bottle to drink. Each component is compared
 with a rule-based classifier and a second learning model on data from three subjects, one of whom is held out for
-validation. ST-GCN reaches 87.6% accuracy on eight activities, compared with 83.4% for BiLSTM and 68.7% for the rules. The
-TCN counts steps with a mean absolute error of 0.70 to 1.15 steps per segment, against 1.80 to 1.95 for the rules. MGRU
-separates interaction from non-interaction with 80.0% accuracy, against 75.9% for LSTM. The complete recognizer runs at 9 to 10 frames per second.</p></div></div>
+validation. ST-GCN reaches 87.6% accuracy on the six postures that the rules can output (BiLSTM 83.4%, rules 68.7%) and 84.5% on all eight classes (BiLSTM 83.0%).
+The TCN has a mean absolute step-count error of 0.70–0.85 and 1.15 steps per segment in two walking tests (rules: 1.80 and 1.95). MGRU
+separates interaction from non-interaction with 80.0% accuracy, against 75.9% for LSTM, but confuses reaching and release with grasping. Replayed on the Jetson, the complete recognizer processes 9 to 10 frames per second. With three subjects and no visually impaired participants, the results are preliminary.</p></div></div>
 
 <div id="approach" class="band"><div class="inner">
   <div class="title"><h2>Technical Approach</h2></div>
@@ -58,15 +58,15 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
 
 <div id="results" class="band grey"><div class="inner">
   <div class="title"><h2>Results</h2></div>
-  <p class="lead">Three adult subjects; subjects A and B for training, subject C only for validation. Learning models were trained with three random seeds. ZED 2 at 2.24 m, tilted down 38.6°, HD720, BODY_38.</p>
+  <p class="lead">Three adult subjects; subjects A and B for training, subject C for validation (the posture validation also includes one session of subject B). Learning models were trained with three random seeds. ZED 2 at 2.24 m, tilted down 38.6°, HD720, BODY_38.</p>
   <div class="results">
-    <div class="card"><div class="tag">Postures &middot; 8 activities</div><h3>ST-GCN is the most accurate</h3>
-      <table><tr><th>Method</th><th class="n">Accuracy</th><th class="n">Macro F1</th></tr>
-      <tr><td>Rule-based geometric</td><td class="n">68.7%</td><td class="n">0.66</td></tr>
-      <tr><td>BiLSTM</td><td class="n">83.4%</td><td class="n">0.85</td></tr>
-      <tr class="sel"><td>ST-GCN</td><td class="n">87.6%</td><td class="n">0.88</td></tr></table>
+    <div class="card"><div class="tag">Postures &middot; 6 comparable postures / 8 classes</div><h3>ST-GCN is the most accurate, but only slightly ahead of BiLSTM on 8 classes</h3>
+      <table><tr><th>Method</th><th class="n">Acc., 6 postures</th><th class="n">Acc., 8 classes</th><th class="n">Macro F1</th></tr>
+      <tr><td>Rule-based geometric</td><td class="n">68.7%</td><td class="n">–</td><td class="n">0.66</td></tr>
+      <tr><td>BiLSTM</td><td class="n">83.4%</td><td class="n">83.0 ± 1.8%</td><td class="n">0.85</td></tr>
+      <tr class="sel"><td>ST-GCN</td><td class="n">87.6%</td><td class="n">84.5 ± 0.7%</td><td class="n">0.88</td></tr></table>
       <img src="static/images/res_pose.png" alt="Per-class F1 of the rule-based classifier, BiLSTM and ST-GCN on the validation subject.">
-      <p class="note">Per-class F1 on the validation subject. Squatting and sitting on the floor remain the most confused pair.</p></div>
+      <p class="note">Six postures = those the rules can output (walking counted as standing, object interaction not scored); mean of three seeds, ± = standard deviation. Macro F1 is for seed 0. The gap to BiLSTM is 4.2 points on six postures but only 1.5 points on all eight classes, close to the seed variation. Squatting and sitting on the floor remain the most confused pair.</p></div>
     <div class="card"><div class="tag">Walking &middot; MAE in steps per segment</div><h3>The gated TCN counts steps best</h3>
       <table><tr><th>Method</th><th class="n">Test 1 (±9 fps)</th><th class="n">Test 2 (±13 fps)</th><th class="n">False steps (still)</th></tr>
       <tr><td>Alternating-foot rule</td><td class="n">1.80</td><td class="n">1.95</td><td class="n">0–1</td></tr>
@@ -84,8 +84,8 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
       <img src="static/images/res_hoi.png" alt="Per-phase F1 of MGRU and LSTM on the validation subject.">
       <p class="note">Reaching and release are often confused with grasping. Hand keypoints are visible in 86–98% of frames within about 3 m of the camera and in 0–22% beyond 3 m.</p></div>
   </div>
-  <div class="card" style="text-align:left;max-width:860px;margin:10px auto 0"><div class="tag">Real time on Jetson Orin Nano</div><h3>The whole recognizer runs at 9.4–9.9 fps</h3>
-    <p class="note" style="margin-top:4px">All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). It was tested on a daily sequence of ten prompted activities, recorded twice per subject.</p>
+  <div class="card" style="text-align:left;max-width:860px;margin:10px auto 0"><div class="tag">Speed on Jetson Orin Nano (replayed recordings)</div><h3>The whole recognizer processes 9.4–9.9 fps</h3>
+    <p class="note" style="margin-top:4px">Recorded sessions were replayed through the live pipeline, so these rates include video decoding and are not live-camera measurements. All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). It was tested on a daily sequence of ten prompted activities, recorded twice per subject.</p>
     <img src="static/images/res_realtime.png" alt="Daily sequence processed by the real-time recognizer: percentage of frames for standing (rules and ST-GCN), HOI while picking the bottle and the box, and HOI false activation, for training and validation subjects."></div>
 </div></div>
 
