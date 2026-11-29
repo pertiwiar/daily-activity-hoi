@@ -86,7 +86,7 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
   </div>
   <div class="card" style="text-align:left;max-width:860px;margin:10px auto 0"><div class="tag">Speed on Jetson Orin Nano (replayed recordings)</div><h3>The whole recognizer processes 9.4–9.9 fps</h3>
     <p class="note" style="margin-top:4px">Recorded sessions were replayed through the live pipeline, so these rates include video decoding and are not live-camera measurements. All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). It was tested on a daily sequence of ten prompted activities, recorded twice per subject.</p>
-    <img src="static/images/res_realtime.png" alt="Daily sequence processed by the real-time recognizer: percentage of frames for standing (rules and ST-GCN), HOI while picking the bottle and the box, and HOI false activation, for training and validation subjects."></div>
+    <img src="static/images/res_realtime.png" alt="Daily sequence replayed through the recognizer: percentage of frames for standing (rules and ST-GCN), HOI while picking the bottle and the box, and HOI false activation, for training and validation subjects."></div>
 </div></div>
 
 <div id="limitations" class="band"><div class="inner"><div class="title"><h2>Limitations</h2></div>
