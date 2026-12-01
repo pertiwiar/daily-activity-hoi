@@ -28,13 +28,13 @@ The recognizer is Subsystem 2 of a team system and publishes on ROS 2 Humble:
 `/hoi` and both camera topics are enabled in the team integration copy.
 
 ## Authors
-Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina — Telkom University Surabaya
+Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina, Sisilia Nona Tamara, Aprilia Inasensia Moruk — Telkom University Surabaya
 
 ## Citation
 ```bibtex
 @unpublished{dailyactivity2026,
   title  = {Hierarchical Skeleton-Based Recognition of Daily Activities and Hand--Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes},
-  author = {Arnoldus, Pertiwi Susliani and Yani, Mohamad and Oktarina, Eka Sari},
+  author = {Arnoldus, Pertiwi Susliani and Yani, Mohamad and Oktarina, Eka Sari and Tamara, Sisilia Nona and Moruk, Aprilia Inasensia},
   year   = {2026},
   note   = {Manuscript}
 }

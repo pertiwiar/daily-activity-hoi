@@ -16,7 +16,7 @@
   <div class="inner">
     <h2 class="short"><span>ST-GCN &middot; TCN &middot; MGRU</span></h2>
     <h2 class="long">Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes</h2>
-    <p class="byline"><span>Pertiwi Susliani Arnoldus</span>, &nbsp;<span>Mohamad Yani</span>, &nbsp;<span>Eka Sari Oktarina</span></p>
+    <p class="byline"><span>Pertiwi Susliani Arnoldus</span>, &nbsp;<span>Mohamad Yani</span>, &nbsp;<span>Eka Sari Oktarina</span>, &nbsp;<span>Sisilia Nona Tamara</span>, &nbsp;<span>Aprilia Inasensia Moruk</span></p>
     <div class="button-row">
       <span class="button off" title="Not yet available"><i class="fa-solid fa-file-pdf"></i> Paper (soon)</span>
       <a class="button" href="#code"><i class="fa-brands fa-github"></i> Code</a>
@@ -31,24 +31,13 @@
   <p class="caption" style="margin-top:12px">Model switching while lying, getting up, walking and picking up a bottle. Every panel is drawn from recorded BODY_38 skeletons of the validation subject and from the recognizer's own frame-by-frame outputs; nothing is simulated. Three excerpts joined at the black marks on the timeline: lying and getting up (16 Nov session, recognizer replayed on the recorded skeletons), then walking and picking up the bottle from the wooden table (26 Nov whole-system session, recorded SVO played through the live recognizer). Panels: ZED 2 video, 3D skeleton in the floor frame, top view with the pelvis path, the left (blue) and right (red) feet and each counted step, and the active model. The active-model label is shown as the majority over the last 1 s so that it does not flicker; step counts and distances are the raw outputs. Short false HOI activations near objects are visible, as discussed under Limitations.</p>
 </div></div>
 
-<div id="abstract" class="band grey"><div class="inner"><p class="wide">Recognizing posture, walking and hand-object
-interaction (HOI) is central to understanding daily activities in a smart home and can support the independence of people
-who live alone, such as older adults and people with visual impairment. We present a hybrid, hierarchical recognizer of
-daily activities and HOI that uses the 3D BODY_38 skeleton of one ZED 2 stereo camera mounted on a wall 2.24 m above the floor and runs on
-an NVIDIA Jetson Orin Nano. Postures are classified by ST-GCN, walking is handled by a temporal convolutional network (TCN)
-that counts steps, and interaction with known objects is recognized by a multilayer gated recurrent unit (MGRU);
-triggers computed from the skeleton switch between models, for example from ST-GCN to the
-TCN when the person starts walking and to the MGRU when the person picks up a bottle to drink. Each component is compared
-with a rule-based classifier and a second learning model on data from three subjects, one of whom is held out for
-validation. ST-GCN reaches 87.6% accuracy on the six postures that the rules can output (BiLSTM 83.4%, rules 68.7%) and 84.5% on all eight classes (BiLSTM 83.0%).
-The TCN has a mean absolute step-count error of 0.70–0.85 and 1.15 steps per segment in two walking tests (rules: 1.80 and 1.95). MGRU
-separates interaction from non-interaction with 80.0% accuracy, against 75.9% for LSTM, but often misses or confuses its reaching and release phases. Replayed on the Jetson, the complete recognizer processes 9 to 10 frames per second. With three subjects and no visually impaired participants, the results are preliminary.</p></div></div>
+<div id="abstract" class="band grey"><div class="inner"><p class="wide">A person who walks to a table and picks up a bottle changes posture, takes steps, and interacts with an object within a few seconds. We study how much of this sequence a single wall-mounted stereo camera can capture. Three models run in parallel on a Jetson Orin Nano. They use the same 3D skeleton, and a hierarchy selects which output to report. Across the posture validation sessions, ST-GCN reached 84.5% accuracy on eight activities. On the six-posture evaluation, it reached 87.6%, compared with 68.7% for geometric rules. On a held-out participant, a temporal convolutional network trained with segment-level step counts had mean absolute errors of 0.70–0.85 and 1.15 steps per segment in two walking tests. A multilayer gated recurrent unit distinguished interaction with a known object from non-interaction with 80.0% accuracy, but its four-phase macro F1 was 0.44. In two daily-sequence runs by the same participant, a wrist-motion condition reduced the proportion of time the interaction output was active outside picking from 36% to 24%. Activation during picking remained at 88%. The full pipeline processed recorded sequences at 9.4–9.9 frames per second. These results describe perception in a fixed room with three participants. Assistive use remains to be evaluated.</p></div></div>
 
 <div id="approach" class="band"><div class="inner">
   <div class="title"><h2>Technical Approach</h2></div>
   <p class="lead">All models read the same 3D skeleton, expressed in a floor frame estimated at start-up. Triggers computed from the skeleton decide every frame which model describes the current activity, from the highest priority down.</p>
   <div class="models">
-    <div class="card"><div class="tag">T2 &middot; highest priority, near a known object</div><h3>MGRU (HOI)</h3><p>Reaching, grasp/transport and release from hand-to-object distances in 10-frame clips, following Besari et al. (2023).</p></div>
+    <div class="card"><div class="tag">T2 &middot; highest priority, near a known object</div><h3>MGRU (HOI)</h3><p>Reaching, grasp/transport and release from hand-to-object distances in 10-frame clips, following Besari et al. (2023). It takes priority only if the wrist has moved at least 2 cm within the last second, so a hand resting beside an object is ignored.</p></div>
     <div class="card"><div class="tag">T1 &middot; walking period</div><h3>TCN (steps)</h3><p>Counts steps from the motion of both feet, gated by a walking detector, and reports step length and distance.</p></div>
     <div class="card"><div class="tag">Otherwise</div><h3>ST-GCN (posture)</h3><p>Standing, sitting on a chair or the floor, squatting, bending, lying, interacting and walking.</p></div>
   </div>
@@ -72,29 +61,36 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
       <tr><td>Alternating-foot rule</td><td class="n">1.80</td><td class="n">1.95</td><td class="n">0–1</td></tr>
       <tr><td>BiLSTM, gated</td><td class="n">0.90–1.60</td><td class="n">1.20</td><td class="n">6–7</td></tr>
       <tr class="sel"><td>TCN, gated</td><td class="n">0.70–0.85</td><td class="n">1.15</td><td class="n">1–2</td></tr></table>
-      <p class="note">Walking distance against a tape measure: 5.1% and 17.6% error in the two tests. Retraining the TCN on both tests lowered the MAE to 0.60–0.80 and 1.00–1.10 steps per segment; this model runs in the recognizer.</p>
+      <p class="note">Distance on the 3 m walks: the offline rule-based detector erred by 5.1% and 17.6% in the two tests, whereas the recognizer replayed frame by frame erred by 13.1–32.7% per session; in the daily sequence the distance came out 21–27% short. Retraining the TCN on both tests lowered the MAE to 0.60–0.80 and 1.00–1.10 steps per segment; this model runs in the recognizer.</p>
       <img src="static/images/tcn_card.png" alt="Mean absolute step-count error per segment for the rules, BiLSTM, the gated TCN and the retrained TCN in both walking tests; the TCN has the lowest error in both tests.">
       <p class="note">MAE per method in both tests on the validation subject (line = range over seeds).</p>
       <img src="static/images/tcn_timeline.png" alt="Cumulative steps over a whole validation session: the TCN in the recognizer counts 52 steps against 56 counted by the observer, staying flat while standing and shuffling.">
       <p class="note">One whole validation session (test 2): the TCN in the recognizer counts 52 steps against the observer's 56, stays flat while the subject stands or shuffles and rises during each walk.</p></div>
-    <div class="card"><div class="tag">Hand–object interaction &middot; 3 known objects</div><h3>MGRU beats LSTM</h3>
+    <div class="card"><div class="tag">Hand–object interaction &middot; 3 known objects</div><h3>MGRU is slightly ahead of LSTM, but the seed ranges overlap</h3>
       <table><tr><th>Model</th><th class="n">Interaction vs none</th><th class="n">4-phase acc.</th><th class="n">Macro F1</th></tr>
-      <tr class="sel"><td>MGRU</td><td class="n">80.0%</td><td class="n">65.9%</td><td class="n">0.44</td></tr>
-      <tr><td>LSTM</td><td class="n">75.9%</td><td class="n">62.4%</td><td class="n">0.40</td></tr></table>
+      <tr class="sel"><td>MGRU</td><td class="n">80.0% (75.7–85.6)</td><td class="n">65.9% (63.1–68.2)</td><td class="n">0.44 (0.38–0.48)</td></tr>
+      <tr><td>LSTM</td><td class="n">75.9% (73.4–78.2)</td><td class="n">62.4% (59.8–65.5)</td><td class="n">0.40 (0.37–0.42)</td></tr></table>
       <img src="static/images/hoi_conf.png" alt="Row-normalized confusion matrices of MGRU and LSTM on the validation clips, summed over three seeds. Reaching and release are mostly missed as no interaction or taken for grasp/transport.">
-      <p class="note">Rows of the matrices are the true phase (%, summed over three seeds): for MGRU, reaching and release are most often missed as no interaction (36% and 35%) or taken for grasp/transport (32% and 25%). Hand keypoints are visible in 86–98% of frames within about 3 m of the camera and in 0–22% beyond 3 m.</p></div>
+      <p class="note">Mean of three seeds, range in brackets. For context, 343 of the 597 validation clips (57.5%) are the no-interaction class, so the 65.9% four-phase accuracy is only modestly above always answering "no interaction". Rows of the matrices are the true phase (%, summed over three seeds): for MGRU, reaching and release are most often missed as no interaction (36% and 35%) or taken for grasp/transport (32% and 25%). Hand keypoints are visible in 86–98% of frames within about 3 m of the camera and in 0–22% beyond 3 m.</p></div>
   </div>
   <div class="card" style="text-align:left;max-width:860px;margin:10px auto 0"><div class="tag">Speed on Jetson Orin Nano (replayed recordings)</div><h3>The whole recognizer processes 9.4–9.9 fps</h3>
-    <p class="note" style="margin-top:4px">Recorded sessions were replayed through the live pipeline, so these rates include video decoding and are not live-camera measurements. All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). It was tested on a daily sequence of ten prompted activities, recorded twice per subject.</p>
-    <img src="static/images/res_realtime.png" alt="Daily sequence replayed through the recognizer: percentage of frames for standing (rules and ST-GCN), HOI while picking the bottle and the box, and HOI false activation, for training and validation subjects."></div>
+    <p class="note" style="margin-top:4px">Recorded sessions were replayed through the live pipeline, so these rates include video decoding and are not live-camera measurements. All selected models add a median of 9–19 ms per frame (9.8–11.7 fps without them). A frame-by-frame replay reproduced the offline posture accuracy (86.9% against 87.6%). In a separate live-camera run of about two minutes (subject A, display enabled) it processed 8.5 fps with a median model time of 15.6 ms. A daily sequence of ten prompted activities was recorded twice per subject.</p>
+    <table style="margin-top:10px"><tr><th>Daily-sequence replay</th><th class="n">A and B (4 runs)</th><th class="n">C (2 runs)</th></tr>
+      <tr><td>Standing while still (rules / ST-GCN)</td><td class="n">100% / 97%</td><td class="n">100% / 96%</td></tr>
+      <tr><td>HOI active while picking, without → with wrist-movement condition</td><td class="n">85% → 84%</td><td class="n">88% → 88%</td></tr>
+      <tr><td>HOI active without picking, without → with condition</td><td class="n">41% → 38%</td><td class="n">36% → 24%</td></tr>
+      <tr><td>Walking distance vs tape (5 segments)</td><td class="n">−27%</td><td class="n">−21%</td></tr></table>
+    <p class="note">The wrist-movement condition (the wrist must move at least 2 cm within the last second) was chosen on subjects A and B and is part of the final recognizer. Without it, activation during picking was 99% for the bottle and 72% for the box (A and B) and 98% and 79% (C). Percentages are the share of time in HOI mode during each activity.</p></div>
 </div></div>
 
 <div id="limitations" class="band"><div class="inner"><div class="title"><h2>Limitations</h2></div>
   <ul class="limits">
-    <li>A single overhead view: feet and hands are often occluded, and hand keypoints are rarely visible beyond about 3 m.</li>
-    <li>When a person stands sideways far from the camera, the tracker may swap the left and right sides of the body.</li>
-    <li>HOI is also activated when the hand only rests near an object; objects are known in advance rather than detected.</li>
-    <li>Three subjects and validation mostly on one subject. HOI labels were prepared with AI assistance and re-labeled independently by an author for about 15% of the segments (Cohen's κ 0.72 for contact, 0.66 for the four phases).</li>
+    <li>A single elevated view: feet and hands are often occluded, hand keypoints are rarely visible beyond about 3 m, low torso confidence at long range can leave a frame without a posture, and the tracker may swap the left and right sides when a person stands sideways.</li>
+    <li>HOI has priority in the hierarchy, so a false interaction can replace a useful posture or walking output. The wrist-movement condition reduced this (36% → 24%), but HOI stayed active for 24% of the non-picking time for subject C.</li>
+    <li>Objects are known in advance and their locations come from training contacts; behaviour after an object is moved was not tested.</li>
+    <li>Distance was underestimated (21–27% in the daily sequence); step length is a derived output that was not validated independently, and the depth accuracy of this ZED 2 was not measured.</li>
+    <li>Of three participants, only C was held out throughout, so variation across training seeds says little about variation across people. HOI labels were prepared with AI assistance and re-labeled independently by an author for about 15% of the segments (Cohen's κ 0.72 for contact, 0.66 for the four phases).</li>
+    <li>The sequences were prompted and recorded in one fixed room; their usefulness for caregivers or people with visual impairment was not evaluated.</li>
   </ul>
 </div></div>
 
@@ -124,17 +120,17 @@ separates interaction from non-interaction with 80.0% accuracy, against 75.9% fo
 
 <div id="publication" class="band grey"><div class="inner"><div class="title"><h2>Publications</h2></div>
   <p>If you find our work useful, please consider citing our paper:</p>
-  <div class="cite wide"><p>Pertiwi Susliani Arnoldus, Mohamad Yani, and Eka Sari Oktarina<br>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes<br><em>Manuscript</em>, 2026.<br>
+  <div class="cite wide"><p>Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina, Sisilia Nona Tamara, and Aprilia Inasensia Moruk<br>Hierarchical Skeleton-Based Recognition of Daily Activities and Hand–Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes<br><em>Manuscript</em>, 2026.<br>
     (<a href="#publication" onclick="var b=document.getElementById('bib');b.hidden=!b.hidden;return false">BibTeX</a>)</p>
     <pre id="bib" hidden>@unpublished{dailyactivity2026,
   title  = {Hierarchical Skeleton-Based Recognition of Daily Activities and Hand--Object Interaction from a Wall-Mounted Stereo Camera for Assistive Smart Homes},
-  author = {Arnoldus, Pertiwi Susliani and Yani, Mohamad and Oktarina, Eka Sari},
+  author = {Arnoldus, Pertiwi Susliani and Yani, Mohamad and Oktarina, Eka Sari and Tamara, Sisilia Nona and Moruk, Aprilia Inasensia},
   year   = {2026},
   note   = {Manuscript}
 }</pre></div>
 </div></div>
 
-<div id="authors" class="band"><div class="inner"><div class="title"><h2>Authors</h2></div><div class="author"><h3>Pertiwi Susliani Arnoldus</h3><p>Telkom University</p></div><div class="author"><h3>Mohamad Yani</h3><p>Telkom University</p></div><div class="author"><h3>Eka Sari Oktarina</h3><p>Telkom University</p></div></div></div>
+<div id="authors" class="band"><div class="inner"><div class="title"><h2>Authors</h2></div><div class="author"><h3>Pertiwi Susliani Arnoldus</h3><p>Telkom University</p></div><div class="author"><h3>Mohamad Yani</h3><p>Telkom University</p></div><div class="author"><h3>Eka Sari Oktarina</h3><p>Telkom University</p></div><div class="author"><h3>Sisilia Nona Tamara</h3><p>Telkom University</p></div><div class="author"><h3>Aprilia Inasensia Moruk</h3><p>Telkom University</p></div></div></div>
 <footer><p>Contact: <a href="mailto:pertiwiarnoldus@student.telkomuniversity.ac.id">pertiwiarnoldus@student.telkomuniversity.ac.id</a><br>&copy; The authors, 2026. All rights reserved.</p></footer>
 </body>
 </html>
