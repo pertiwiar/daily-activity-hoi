@@ -44,3 +44,9 @@ Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina, Sisilia Nona Tamara,
 This repository hosts the project page (`index.html`, `static/`) and the code in [`code/`](code/) (the Python programs, trained model weights and evaluation scripts used in the paper; recordings are not included; the complete thesis code will be released separately). See [`code/README.md`](code/README.md) for installation and usage.
 
 © The authors, 2026. All rights reserved.
+
+## License
+The source code in this repository (the `code/` folder and the page's HTML/CSS/JavaScript) is released under the [MIT License](LICENSE).
+
+The text, figures, images and videos of the project page and the recorded data are not covered by the MIT License; all rights are reserved by the authors.
+ZED SDK and `pyzed` are products of Stereolabs under their own license; install them separately.
