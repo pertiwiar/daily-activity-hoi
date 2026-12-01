@@ -1,7 +1,6 @@
 # Python 3.10 (Ubuntu berbasis JetPack, NVIDIA Jetson Orin Nano)
 numpy
 opencv-python
-mediapipe          # hanya untuk hoi_skeleton.py (HOI berbasis citra, pembanding awal)
 matplotlib         # hanya untuk skrip evaluasi dan grafik
 torch==2.11.0      # di Jetson pasang wheel PyTorch dari NVIDIA yang sesuai JetPack (CUDA 12.6)
 
