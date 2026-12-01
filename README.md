@@ -41,6 +41,6 @@ Pertiwi Susliani Arnoldus, Mohamad Yani, Eka Sari Oktarina, Sisilia Nona Tamara,
 ```
 
 ## About this repository
-This repository hosts the project page (`index.html`, `static/`). The code release will be linked from the page.
+This repository hosts the project page (`index.html`, `static/`) and the code in [`code/`](code/) (Python programs for the Jetson Orin Nano, trained model weights, and evaluation scripts; recordings are not included). See [`code/README.md`](code/README.md) for installation and usage.
 
 © The authors, 2026. All rights reserved.
